@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar chamado</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container container-formulario">
+        <a href="index.html" class="link-voltar">← Voltar para os chamados</a>
+        <h1>Editar chamado</h1>
+
+        <section class="painel formulario-painel">
+            <form id="formEditarChamado">
+                <input type="hidden" id="chamadoId" name="chamadoId">
+
+                <div class="campo">
+                    <label for="titulo">Título*</label>
+                    <input type="text" id="titulo" name="titulo" maxlength="150" required placeholder="Ex.: Computador não liga">
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição (opcional)</label>
+                    <textarea id="descricao" name="descricao" maxlength="2000" rows="4" placeholder="Descreva o problema"></textarea>
+                </div>
+
+                <div class="campos-lado-a-lado">
+                    <div class="campo">
+                        <label for="categoria">Categoria*</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecione</option>
+                            <option value="hardware">Hardware</option>
+                            <option value="software">Software</option>
+                            <option value="rede">Rede</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="prioridade">Prioridade*</label>
+                        <select id="prioridade" name="prioridade" required>
+                            <option value="">Selecione</option>
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="status">Status*</label>
+                    <select id="status" name="status" required>
+                        <option value="aberto">Aberto</option>
+                        <option value="em_andamento">Em andamento</option>
+                        <option value="concluido">Concluído</option>
+                    </select>
+                </div>
+
+                <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+                <div class="acoes-formulario">
+                    <a href="index.html" class="botao botao-secundario">Cancelar</a>
+                    <button type="button" id="btnSalvar" class="botao botao-principal" onclick="salvarAlteracoes()">Salvar alterações</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/editar.js" defer></script>
+</body>
+</html>

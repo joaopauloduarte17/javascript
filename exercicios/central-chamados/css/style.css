@@ -1,0 +1,135 @@
+/* Estilo simples compartilhado entre as três páginas. */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #22302d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+.container { width: 92%; max-width: 1100px; margin: 55px auto; }
+.container-formulario { max-width: 570px; }
+h1 { margin: 0 0 24px; font-size: 30px; }
+h2 { margin: 0; font-size: 19px; }
+.cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 24px; }
+.cabecalho h1 { margin: 0; }
+.botao { display: inline-block; padding: 11px 16px; border-radius: 5px; border: 1px solid transparent; text-decoration: none; font-size: 14px; font-family: inherit; cursor: pointer; text-align: center; }
+.botao-principal { background: #176a53; color: white; }
+.botao-principal:hover { background: #11523f; }
+.botao-secundario { background: #eef2f0; color: #22302d; }
+.botao-secundario:hover { background: #e1e8e4; }
+.botao-excluir { background: white; color: #b72c3e; border-color: #d66d7a; }
+.botao-excluir:hover { background: #fff1f2; }
+.resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.cartao-resumo, .painel { background: white; border: 1px solid #e3e8e8; border-radius: 8px; }
+.cartao-resumo { padding: 18px; }
+.cartao-resumo p { margin: 0 0 12px; color: #65716d; font-size: 13px; }
+.cartao-resumo strong { font-size: 25px; }
+.painel { overflow: hidden; }
+.painel-cabecalho { padding: 20px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.campo-filtro { flex: 1; min-width: 145px; }
+.campo-filtro:first-child { flex: 2; min-width: 210px; }
+label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 13px; }
+input, textarea, select { width: 100%; padding: 11px; border: 1px solid #d5ddda; border-radius: 5px; font: inherit; background: white; color: #22302d; }
+input:focus, textarea:focus, select:focus { outline: 2px solid #a2c8b9; outline-offset: 0; border-color: #176a53; }
+textarea { resize: vertical; }
+.tabela-rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { background: #f7faf9; color: #57635f; text-transform: uppercase; letter-spacing: .4px; font-size: 11px; }
+th, td { padding: 15px 18px; border-top: 1px solid #e9eeeb; }
+td { vertical-align: middle; }
+.acoes-tabela { display: flex; gap: 7px; justify-content: flex-end; }
+.acoes-tabela .botao { padding: 7px 10px; }
+.lista-vazia { padding: 12px 20px 20px; color: #6d7974; }
+.link-voltar { color: #176a53; display: inline-block; margin-bottom: 22px; font-weight: bold; text-decoration: none; font-size: 13px; }
+.link-voltar:hover { text-decoration: underline; }
+.formulario-painel { padding: 35px; }
+.campo { margin-bottom: 20px; }
+.campos-lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.observacao { color: #6d7974; font-size: 13px; }
+.acoes-formulario { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+.mensagem { margin: 0; color: #555; }
+.mensagem:not(:empty) { padding: 12px 20px; }
+.formulario-painel .mensagem:not(:empty) { padding: 10px 0; }
+@media (max-width: 620px) {
+    .container { margin: 30px auto; }
+    .cabecalho { align-items: flex-start; flex-direction: column; }
+    .resumo { grid-template-columns: 1fr; }
+    .campos-lado-a-lado { grid-template-columns: 1fr; gap: 0; }
+    .formulario-painel { padding: 22px; }
+    h1 { font-size: 25px; }
+}
+
+.chamado-titulo {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    color: #263238;
+    margin-bottom: 5px;
+}
+
+.chamado-descricao {
+    display: block;
+    font-size: 12px;
+    color: #777;
+}
+
+/* Prioridade */
+.chamado-prioridade {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #fff3cd;
+    color: #856404;
+    font-size: 12px;
+}
+
+/* Status */
+.chamado-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #d4edda;
+    color: #155724;
+    font-size: 12px;
+}
+
+/* Organização dos botões */
+.acoes {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Botão editar */
+.btn-editar {
+    padding: 7px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    text-decoration: none;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-editar:hover {
+    background-color: #eeeeee;
+}
+
+/* Botão excluir */
+.btn-excluir {
+    padding: 7px 12px;
+    border: 1px solid #dc3545;
+    border-radius: 5px;
+    background-color: white;
+    color: #dc3545;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-excluir:hover {
+    background-color: #dc3545;
+    color: white;
+}

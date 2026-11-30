@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de chamados</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="cabecalho">
+            <h1>Lista de chamados</h1>
+            <a href="adicionar.html" class="botao botao-principal" id="btnNovoChamado">Novo chamado</a>
+        </header>
+
+        <section class="resumo" aria-label="Resumo de chamados">
+            <div class="cartao-resumo">
+                <p>Total de chamados</p>
+                <strong id="totalChamados">—</strong>
+            </div>
+            <div class="cartao-resumo">
+                <p>Em andamento</p>
+                <strong id="totalAndamento">—</strong>
+            </div>
+            <div class="cartao-resumo">
+                <p>Concluídos</p>
+                <strong id="totalConcluidos">—</strong>
+            </div>
+        </section>
+
+        <section class="painel" aria-labelledby="tituloLista">
+            <div class="painel-cabecalho">
+                <h2 id="tituloLista">Todos os chamados</h2>
+                <div class="filtros">
+                    <div class="campo-filtro">
+                        <label for="pesquisaTitulo">Pesquisar por título</label>
+                        <input type="search" id="pesquisaTitulo" placeholder="Pesquisar chamado..." oninput="filtrarChamados()">
+                    </div>
+                    <div class="campo-filtro">
+                        <label for="filtroStatus">Status</label>
+                        <select id="filtroStatus" onchange="filtrarChamados()">
+                            <option value="">Todos</option>
+                            <option value="aberto">Aberto</option>
+                            <option value="em_andamento">Em andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </div>
+                    <div class="campo-filtro">
+                        <label for="filtroPrioridade">Prioridade</label>
+                        <select id="filtroPrioridade" onchange="filtrarChamados()">
+                            <option value="">Todas</option>
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+            <div class="tabela-rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Categoria</th>
+                            <th>Prioridade</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaChamados">
+                        
+                    </tbody>
+                </table>
+            </div>
+            <p id="listaVazia" class="lista-vazia">Os chamados aparecerão aqui após o carregamento.</p>
+        </section>
+    </main>
+
+
+<script src="js/index.js" defer></script>;
+</body>
+</html>
